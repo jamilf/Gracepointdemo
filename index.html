@@ -1071,6 +1071,26 @@ a:hover{text-decoration-thickness:2px}
     });
   }
 
+  /* DEMO FALLBACK — delete this block once the Connect form is wired
+     to the real Fluro endpoint. While the action is still the
+     placeholder "/connect", confirm in-page instead of navigating
+     to a 404 on the demo host. */
+  var form = document.querySelector(".connect-form");
+  if (form && form.getAttribute("action") === "/connect"){
+    form.addEventListener("submit", function(e){
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      var note = document.createElement("p");
+      note.className = "form-note";
+      note.setAttribute("role", "status");
+      note.style.fontWeight = "700";
+      note.style.color = "#5C1A1A";
+      note.textContent = "Thanks, " + (form.name.value.trim() || "friend") +
+        " — message received. (This is a design preview: on the live site this will send via the church's Fluro form.)";
+      form.querySelector('[type="submit"]').replaceWith(note);
+    });
+  }
+
   /* Keep the copyright year current */
   var year = document.getElementById("year");
   if (year){ year.textContent = String(new Date().getFullYear()); }
