@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GracePoint Presbyterian Church Lidcombe — Sundays 9:45 AM</title>
+<meta name="description" content="A warm, multicultural church in Lidcombe, Western Sydney. Join us Sundays at 9:45 AM — 38 James St, 7 minutes' walk from Lidcombe Station. New? We'd love to meet you.">
+
+<!-- ============================================================
+     GRACEPOINT PRESBYTERIAN CHURCH — LIDCOMBE
+     Single-page visitor-first site. Self-contained: embedded CSS + JS.
+     Only external dependency: Google Fonts (system fallbacks provided).
+
+     HOW TO EDIT THIS FILE
+     Every section is marked with a banner comment like this one.
+     Anything the church still needs to supply is marked "TODO CONTENT:".
+     Work top to bottom — you can't miss anything.
+     ============================================================ -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   DESIGN TOKENS
+   Palette grown from the church's heritage burgundy (#350000),
+   warmed for morning-light readability. Gold is split into a
+   decorative tint and a darkened text-safe tone (≥ 4.5:1 on cream).
+   ============================================================ */
+:root{
+  --burgundy-deep:#350000;   /* heritage colour — footer, signature section */
+  --burgundy:#5C1A1A;        /* primary actions, links, emphasis */
+  --gold:#C9A24B;            /* DECORATIVE ONLY — rules, arch strokes */
+  --gold-text:#7A571B;       /* gold darkened for text/icons on cream */
+  --cream:#FAF6EE;           /* page background — morning light */
+  --ink:#2B1B17;             /* body text */
+
+  --parchment:#F2EAD9;       /* derived card surface */
+  --cream-on-dark:#F7EFE2;   /* derived body text on burgundy */
+
+  /* Type */
+  --font-display:"Libre Caslon Text", Georgia, "Times New Roman", serif;
+  --font-body:"Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Fluid type scale */
+  --step--1:clamp(0.9rem, 0.87rem + 0.15vw, 1rem);
+  --step-0:clamp(1.0625rem, 1.02rem + 0.25vw, 1.1875rem); /* body ≥ 17px */
+  --step-1:clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
+  --step-2:clamp(1.5rem, 1.32rem + 0.9vw, 2rem);
+  --step-3:clamp(1.9rem, 1.6rem + 1.5vw, 2.75rem);
+  --step-4:clamp(2.4rem, 1.9rem + 2.6vw, 3.9rem);
+
+  /* Spacing scale */
+  --space-1:0.5rem;
+  --space-2:1rem;
+  --space-3:1.5rem;
+  --space-4:2.5rem;
+  --space-5:4rem;
+  --space-6:6.5rem;
+
+  --radius:14px;
+  --arch:50% 50% 0 0 / 32% 32% 0 0;  /* the signature arch curve */
+  --shadow:0 2px 6px rgba(53,0,0,.06), 0 12px 32px rgba(53,0,0,.08);
+  --shadow-lift:0 4px 10px rgba(53,0,0,.10), 0 18px 44px rgba(53,0,0,.14);
+  --measure:62ch;
+}
+
+/* ============================================================
+   RESET + BASE
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:5.5rem}
+body{
+  font-family:var(--font-body);
+  font-size:var(--step-0);
+  line-height:1.65;
+  color:var(--ink);
+  background:var(--cream);
+  -webkit-font-smoothing:antialiased;
+}
+img,svg{max-width:100%;display:block}
+h1,h2,h3{font-family:var(--font-display);line-height:1.15;font-weight:700;color:var(--burgundy-deep);text-wrap:balance}
+h1{font-size:var(--step-4)}
+h2{font-size:var(--step-3)}
+h3{font-size:var(--step-1)}
+p{max-width:var(--measure)}
+a{color:var(--burgundy);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--gold-text);outline-offset:3px;border-radius:2px}
+::selection{background:var(--gold);color:var(--burgundy-deep)}
+
+.wrap{max-width:72rem;margin-inline:auto;padding-inline:clamp(1.25rem, 4vw, 2.5rem)}
+
+/* Skip link */
+.skip-link{
+  position:absolute;left:1rem;top:-4rem;z-index:100;
+  background:var(--burgundy-deep);color:var(--cream-on-dark);
+  padding:.85rem 1.4rem;border-radius:0 0 var(--radius) var(--radius);
+  transition:top .15s ease;
+}
+.skip-link:focus{top:0}
+
+/* ============================================================
+   BUTTONS — every button states its action; targets ≥ 44px
+   ============================================================ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+  min-height:48px;padding:.7rem 1.6rem;
+  font-family:var(--font-body);font-size:var(--step-0);font-weight:600;
+  border-radius:999px;border:2px solid transparent;
+  text-decoration:none;cursor:pointer;
+  transition:transform .18s ease, box-shadow .18s ease, background-color .18s ease, color .18s ease;
+}
+.btn-primary{background:var(--burgundy);color:var(--cream)}
+.btn-primary:hover{background:var(--burgundy-deep);transform:translateY(-2px);box-shadow:var(--shadow-lift)}
+.btn-secondary{background:transparent;color:var(--burgundy);border-color:var(--burgundy)}
+.btn-secondary:hover{background:var(--burgundy);color:var(--cream);transform:translateY(-2px);box-shadow:var(--shadow)}
+.btn-on-dark{background:var(--gold);color:var(--burgundy-deep)}
+.btn-on-dark:hover{background:var(--cream);transform:translateY(-2px);box-shadow:var(--shadow-lift)}
+
+/* ============================================================
+   SIGNATURE MOTIF — THE ARCH
+   One bold idea carried through: photo frames, timeline markers,
+   and the small heading device below all echo a church-window arch.
+   ============================================================ */
+.arch-frame{
+  border-radius:var(--arch);
+  overflow:hidden;
+  border:3px solid var(--gold);
+  box-shadow:var(--shadow);
+  background:var(--parchment);
+}
+/* Heading device: a small gold arch stroke above section titles */
+.arch-mark{width:44px;height:26px;margin-bottom:var(--space-2)}
+.arch-mark path{fill:none;stroke:var(--gold);stroke-width:3;stroke-linecap:round}
+
+/* Photo placeholder blocks — describe the REAL photo to shoot.
+   Replace each with an <img> that has honest, specific alt text. */
+.photo-slot{
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  padding:var(--space-3);
+  min-height:220px;
+  color:var(--gold-text);
+  font-size:var(--step--1);
+  font-style:italic;
+  background:
+    repeating-linear-gradient(45deg, transparent 0 14px, rgba(201,162,75,.12) 14px 15px),
+    var(--parchment);
+}
+
+/* Eyebrow labels */
+.eyebrow{
+  display:block;
+  font-size:var(--step--1);
+  font-weight:700;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--gold-text);
+  margin-bottom:var(--space-1);
+}
+
+/* ============================================================
+   HEADER + NAV
+   6 items, every one a real destination on this page.
+   Without JS the menu simply shows as a wrapping row — nothing gated.
+   ============================================================ */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(250,246,238,.92);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid rgba(201,162,75,.45);
+}
+.nav-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);
+  padding-block:.65rem;
+  flex-wrap:wrap;
+}
+.brand{
+  display:flex;align-items:center;gap:.65rem;
+  font-family:var(--font-display);font-weight:700;font-size:1.15rem;
+  color:var(--burgundy-deep);text-decoration:none;
+  min-height:44px;
+}
+.brand svg{width:30px;height:30px;flex:none}
+.brand:hover{text-decoration:underline;text-decoration-color:var(--gold)}
+.nav-toggle{
+  display:none;
+  min-width:48px;min-height:48px;
+  background:none;border:2px solid var(--burgundy);border-radius:10px;
+  color:var(--burgundy);font:inherit;font-weight:600;cursor:pointer;
+  padding:.3rem .8rem;
+}
+.nav-links{
+  display:flex;align-items:center;gap:clamp(.25rem, 1.5vw, 1rem);
+  list-style:none;flex-wrap:wrap;
+}
+.nav-links a:not(.btn){
+  display:inline-flex;align-items:center;
+  min-height:44px;padding:.2rem .55rem;
+  font-weight:600;color:var(--ink);text-decoration:none;
+  position:relative;
+}
+/* Gold underline slides in on hover/focus */
+.nav-links a:not(.btn)::after{
+  content:"";position:absolute;left:.55rem;right:.55rem;bottom:.45rem;
+  height:2px;background:var(--gold-text);
+  transform:scaleX(0);transform-origin:left;
+  transition:transform .22s ease;
+}
+.nav-links a:not(.btn):hover::after,
+.nav-links a:not(.btn):focus-visible::after{transform:scaleX(1)}
+.nav-links .btn{min-height:44px;padding-block:.45rem}
+
+/* Mobile nav: only collapses when JS is available */
+@media (max-width: 47.9em){
+  html.js .nav-toggle{display:inline-flex;align-items:center;justify-content:center}
+  html.js .nav-links{
+    display:none;
+    width:100%;flex-direction:column;align-items:stretch;
+    padding-block:var(--space-2);gap:.25rem;
+  }
+  html.js .nav-links.open{display:flex}
+  html.js .nav-links a{justify-content:center}
+}
+
+/* ============================================================
+   1. HERO — when / where / how long, answered in the first screen
+   ============================================================ */
+.hero{
+  position:relative;
+  overflow:hidden;
+  padding-block:clamp(3rem, 7vw, 5.5rem) var(--space-5);
+}
+/* Faint oversized arch outline behind the hero — the motif announcing itself */
+.hero::before{
+  content:"";position:absolute;inset:auto -12% -55% auto;
+  width:min(62vw, 780px);aspect-ratio:1/1.25;
+  border:3px solid rgba(201,162,75,.30);
+  border-bottom:none;
+  border-radius:var(--arch);
+  pointer-events:none;
+}
+.hero-grid{
+  display:grid;gap:var(--space-4);
+  grid-template-columns:1fr;
+  align-items:center;
+  position:relative;
+}
+@media (min-width: 62em){
+  .hero-grid{grid-template-columns:1.15fr .85fr}
+}
+.hero h1{margin-bottom:var(--space-3)}
+.hero .lede{font-size:var(--step-1);margin-bottom:var(--space-3);color:#4A3A34;max-width:34ch}
+.fact-row{
+  list-style:none;
+  display:flex;flex-wrap:wrap;gap:.5rem 1.6rem;
+  margin-bottom:var(--space-4);
+  font-weight:600;
+}
+.fact-row li{display:flex;align-items:center;gap:.5rem}
+.fact-row svg{width:20px;height:20px;flex:none;color:var(--gold-text)}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:var(--space-2)}
+.hero-photo{max-width:430px;justify-self:center;width:100%}
+.hero-photo .photo-slot{min-height:340px}
+
+/* ============================================================
+   SECTION SCAFFOLD
+   ============================================================ */
+.section{padding-block:var(--space-6)}
+.section-alt{background:var(--parchment)}
+.section-head{margin-bottom:var(--space-4)}
+.section-head p{margin-top:var(--space-2);font-size:var(--step-1);color:#4A3A34}
+
+/* ============================================================
+   2. NEW HERE? — three anxiety-answering cards
+   ============================================================ */
+.card-grid{
+  display:grid;gap:var(--space-3);
+  grid-template-columns:repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+}
+.card{
+  background:var(--cream);
+  border:1px solid rgba(201,162,75,.5);
+  border-radius:var(--radius);
+  padding:var(--space-4) var(--space-3) var(--space-3);
+  box-shadow:var(--shadow);
+  display:flex;flex-direction:column;gap:var(--space-2);
+  transition:transform .2s ease, box-shadow .2s ease;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lift)}
+.card h3{display:flex;align-items:center;gap:.6rem}
+.card h3 svg{width:26px;height:26px;color:var(--gold-text);flex:none}
+.card ul{padding-left:1.2rem;display:grid;gap:.35rem}
+.card .card-link{margin-top:auto;font-weight:600}
+
+/* ============================================================
+   3. YOUR FIRST SUNDAY — the signature section (dark, dramatic)
+   A gold timeline that draws itself down the page as you scroll.
+   ============================================================ */
+.first-sunday{
+  background:linear-gradient(180deg, var(--burgundy-deep), #4A0E08);
+  color:var(--cream-on-dark);
+}
+.first-sunday h2, .first-sunday h3{color:var(--cream)}
+.first-sunday .eyebrow{color:var(--gold)}
+.first-sunday .section-head p{color:var(--cream-on-dark)}
+.first-sunday .arch-mark path{stroke:var(--gold)}
+.timeline{
+  position:relative;
+  list-style:none;
+  max-width:44rem;
+  display:grid;gap:var(--space-4);
+  padding-left:4.4rem;
+}
+/* The line itself */
+.timeline::before{
+  content:"";position:absolute;left:1.35rem;top:.5rem;bottom:.5rem;
+  width:3px;background:var(--gold);border-radius:2px;
+  transform-origin:top;
+}
+.timeline li{position:relative}
+/* Arch marker on each step */
+.timeline li::before{
+  content:"";position:absolute;left:-4.4rem;top:.1rem;
+  width:2.8rem;height:2.1rem;
+  background:var(--burgundy-deep);
+  border:3px solid var(--gold);
+  border-radius:var(--arch);
+}
+.timeline .t-time{
+  font-family:var(--font-display);font-weight:700;font-size:var(--step-1);
+  color:var(--gold);display:block;
+}
+.timeline h3{margin:.15rem 0 .3rem;font-size:var(--step-1)}
+.timeline p{color:var(--cream-on-dark)}
+.first-sunday .reassure{
+  margin-top:var(--space-4);
+  padding:var(--space-3);
+  max-width:44rem;
+  border:1px solid rgba(201,162,75,.6);
+  border-radius:var(--radius);
+  font-size:var(--step-1);
+  font-family:var(--font-display);
+  font-style:italic;
+}
+
+/* ============================================================
+   4. TIMES & LOCATION
+   ============================================================ */
+.location-grid{
+  display:grid;gap:var(--space-4);
+  grid-template-columns:1fr;
+  align-items:start;
+}
+@media (min-width: 62em){
+  .location-grid{grid-template-columns:1fr 1fr}
+}
+.location-facts{display:grid;gap:var(--space-3)}
+.location-facts h3{display:flex;align-items:center;gap:.6rem}
+.location-facts h3 svg{width:24px;height:24px;color:var(--gold-text);flex:none}
+.map-slot{min-height:320px}
+
+/* ============================================================
+   5. FAQ — native details/summary, works with zero JS
+   ============================================================ */
+.faq-list{max-width:46rem;display:grid;gap:var(--space-2)}
+.faq-list details{
+  background:var(--cream);
+  border:1px solid rgba(201,162,75,.5);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  overflow:hidden;
+}
+.faq-list summary{
+  display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);
+  padding:1.05rem var(--space-3);
+  min-height:48px;
+  font-weight:600;font-size:var(--step-0);
+  cursor:pointer;list-style:none;
+}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary::after{
+  content:"";flex:none;width:14px;height:14px;
+  border-right:3px solid var(--gold-text);border-bottom:3px solid var(--gold-text);
+  transform:rotate(45deg);
+  transition:transform .25s ease;
+  margin-right:.2rem;
+}
+.faq-list details[open] summary::after{transform:rotate(225deg) translate(-2px,-2px)}
+.faq-list details > div{padding:0 var(--space-3) var(--space-3)}
+.faq-list summary:hover{color:var(--burgundy)}
+
+/* ============================================================
+   6. LATEST TALKS
+   ============================================================ */
+.talk-card{padding-top:var(--space-3)}
+.talk-card .talk-series{color:var(--gold-text);font-weight:700;font-size:var(--step--1);letter-spacing:.08em;text-transform:uppercase}
+.talk-card .talk-meta{color:#5B4A42;font-size:var(--step--1)}
+.talks-more{margin-top:var(--space-3)}
+
+/* ============================================================
+   7. COMMUNITY
+   ============================================================ */
+.community-grid{
+  display:grid;gap:var(--space-4);grid-template-columns:1fr;align-items:center;
+}
+@media (min-width: 62em){
+  .community-grid{grid-template-columns:1.05fr .95fr}
+}
+.pullquote{
+  border-left:4px solid var(--gold);
+  padding:var(--space-2) var(--space-3);
+  font-family:var(--font-display);font-style:italic;font-size:var(--step-1);
+  color:var(--burgundy-deep);
+  max-width:38ch;
+}
+.pullquote footer{
+  font-family:var(--font-body);font-style:normal;font-size:var(--step--1);
+  color:var(--gold-text);font-weight:700;margin-top:var(--space-1);
+}
+.group-list{list-style:none;display:grid;gap:var(--space-2);margin-block:var(--space-3)}
+.group-list li{display:flex;gap:.7rem;align-items:baseline}
+.group-list li::before{
+  content:"";flex:none;width:.9rem;height:.7rem;align-self:center;
+  border:2px solid var(--gold-text);border-bottom:none;
+  border-radius:var(--arch);
+}
+
+/* ============================================================
+   8. GIVE (brief) + 9. CONNECT
+   ============================================================ */
+.give-inner{max-width:46rem}
+.give-inner .btn{margin-top:var(--space-3)}
+
+.connect{background:var(--parchment)}
+.connect-grid{
+  display:grid;gap:var(--space-4);grid-template-columns:1fr;align-items:start;
+}
+@media (min-width: 62em){
+  .connect-grid{grid-template-columns:1fr 1fr}
+}
+.connect-form{
+  background:var(--cream);
+  border:1px solid rgba(201,162,75,.5);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:var(--space-4) var(--space-3);
+  display:grid;gap:var(--space-2);
+}
+.connect-form label{font-weight:600;display:grid;gap:.35rem}
+.connect-form input,
+.connect-form textarea{
+  font:inherit;color:var(--ink);
+  width:100%;min-height:48px;
+  padding:.65rem .9rem;
+  border:1.5px solid #B49B78;
+  border-radius:10px;
+  background:#fff;
+}
+.connect-form textarea{min-height:7rem;resize:vertical}
+.connect-form input:focus-visible,
+.connect-form textarea:focus-visible{outline-offset:1px}
+.connect-form .form-note{font-size:var(--step--1);color:#5B4A42;max-width:none}
+.connect-alt{display:grid;gap:var(--space-2)}
+.connect-alt a{font-weight:600}
+
+/* ============================================================
+   FOOTER — dark heritage burgundy; one name, one phone format
+   ============================================================ */
+.site-footer{
+  background:var(--burgundy-deep);
+  color:var(--cream-on-dark);
+  padding-block:var(--space-5) var(--space-4);
+}
+.site-footer a{color:var(--cream)}
+.footer-grid{
+  display:grid;gap:var(--space-4);
+  grid-template-columns:repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  margin-bottom:var(--space-4);
+}
+.site-footer h2{
+  color:var(--gold);font-size:var(--step-0);font-family:var(--font-body);
+  letter-spacing:.12em;text-transform:uppercase;margin-bottom:var(--space-2);
+}
+.site-footer ul{list-style:none;display:grid;gap:.55rem}
+.site-footer .brand-foot{
+  font-family:var(--font-display);font-size:var(--step-1);font-weight:700;color:var(--cream);
+  display:flex;align-items:center;gap:.6rem;margin-bottom:var(--space-2);
+}
+.site-footer .brand-foot svg{width:28px;height:28px;color:var(--gold)}
+.footer-legal{
+  border-top:1px solid rgba(201,162,75,.4);
+  padding-top:var(--space-3);
+  font-size:var(--step--1);
+  display:flex;flex-wrap:wrap;gap:var(--space-2);justify-content:space-between;
+}
+
+/* ============================================================
+   MOTION SYSTEM
+   Everything below runs ONLY when the visitor allows motion.
+   - One scroll-reveal pattern (fade + rise), staggered via --i
+   - Hero entrance choreography on load
+   - Timeline line "draws" when the signature section reveals
+   Content is never hidden unless JS is present (html.js), so a
+   no-JS visit sees the whole page instantly.
+   ============================================================ */
+@media (prefers-reduced-motion: no-preference){
+  html{scroll-behavior:smooth}
+
+  /* -- Scroll reveal (the one pattern) -- */
+  html.js [data-reveal]{
+    opacity:0;
+    transform:translateY(24px);
+    transition:opacity .7s ease, transform .7s cubic-bezier(.22,.7,.3,1);
+    transition-delay:calc(var(--i, 0) * 110ms);
+  }
+  html.js [data-reveal].is-revealed{opacity:1;transform:none}
+
+  /* -- Hero entrance (pure CSS, plays on load) -- */
+  @keyframes rise-in{
+    from{opacity:0;transform:translateY(22px)}
+    to{opacity:1;transform:none}
+  }
+  .hero [data-enter]{animation:rise-in .8s cubic-bezier(.22,.7,.3,1) both}
+  .hero [data-enter="2"]{animation-delay:.14s}
+  .hero [data-enter="3"]{animation-delay:.28s}
+  .hero [data-enter="4"]{animation-delay:.42s}
+  .hero [data-enter="5"]{animation-delay:.56s}
+
+  /* -- Signature: timeline draws + markers bloom -- */
+  html.js .timeline::before{transform:scaleY(0);transition:transform 1.6s cubic-bezier(.4,0,.2,1) .2s}
+  html.js .timeline.is-revealed::before{transform:scaleY(1)}
+  html.js .timeline li{
+    opacity:0;transform:translateX(18px);
+    transition:opacity .6s ease, transform .6s ease;
+    transition-delay:calc(var(--i, 0) * 280ms + .3s);
+  }
+  html.js .timeline li::before{
+    transform:scale(0);transform-origin:bottom center;
+    transition:transform .45s cubic-bezier(.34,1.56,.64,1);
+    transition-delay:calc(var(--i, 0) * 280ms + .45s);
+  }
+  html.js .timeline.is-revealed li{opacity:1;transform:none}
+  html.js .timeline.is-revealed li::before{transform:scale(1)}
+
+  /* -- Gentle zoom inside arch frames on hover -- */
+  .arch-frame .photo-slot{transition:transform .5s ease}
+  .arch-frame:hover .photo-slot{transform:scale(1.03)}
+}
+</style>
+</head>
+
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<!-- ============================================================
+     HEADER / NAV — 6 items max, all real anchors on this page
+     ============================================================ -->
+<header class="site-header">
+  <div class="wrap nav-bar">
+    <a class="brand" href="#top" aria-label="GracePoint Presbyterian Church — back to top">
+      <!-- Arch logo mark -->
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <path d="M6 28 V16 a10 10 0 0 1 20 0 V28" fill="none" stroke="#5C1A1A" stroke-width="3" stroke-linecap="round"/>
+        <path d="M12 28 V18 a4 4 0 0 1 8 0 V28" fill="none" stroke="#C9A24B" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      GracePoint
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav-list">Menu</button>
+    <nav aria-label="Main">
+      <ul class="nav-links" id="site-nav-list">
+        <li><a href="#new-here">I'm New</a></li>
+        <li><a href="#sundays">Sundays</a></li>
+        <li><a href="#talks">Talks</a></li>
+        <li><a href="#community">Community</a></li>
+        <li><a href="#give">Give</a></li>
+        <li><a class="btn btn-primary" href="#connect">Connect</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============================================================
+     1. HERO
+     Job: answer when / where / how long inside the first screen.
+     ============================================================ -->
+<section class="hero" id="top" aria-labelledby="hero-heading">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow" data-enter="1">A church in the heart of Lidcombe</span>
+      <h1 id="hero-heading" data-enter="2">New here? You're exactly who Sunday is for.</h1>
+      <p class="lede" data-enter="3">We're a warm, multicultural church in Western Sydney. Come as you are — no one will single you out, and the kettle's always on afterwards.</p>
+      <ul class="fact-row" data-enter="4">
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          Sundays 9:45 AM · about 75 minutes
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.5" fill="currentColor"/></svg>
+          38 James St, Lidcombe
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="4" width="14" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 12h14M8 20l1.5-3M16 20l-1.5-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          7 min walk from Lidcombe Station
+        </li>
+      </ul>
+      <div class="hero-ctas" data-enter="5">
+        <a class="btn btn-primary" href="#connect">Plan your visit</a>
+        <a class="btn btn-secondary" href="#talks">Listen to a talk</a>
+      </div>
+    </div>
+    <div class="hero-photo arch-frame" data-enter="4">
+      <!-- TODO CONTENT: replace this slot with a real photo.
+           alt example: "The GracePoint congregation singing together on a
+           Sunday morning, seen from the back of the hall" -->
+      <div class="photo-slot" role="img" aria-label="Photo placeholder: the congregation during Sunday singing, shot wide from the back of the hall, morning light">
+        PHOTO TO SHOOT: congregation during singing, wide, from the back — faces optional, morning light
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     2. NEW HERE? — three cards answering the big three anxieties
+     ============================================================ -->
+<section class="section section-alt" id="new-here" aria-labelledby="new-here-heading">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <svg class="arch-mark" viewBox="0 0 44 26" aria-hidden="true" focusable="false"><path d="M4 24 V16 a18 14 0 0 1 36 0 V24"/></svg>
+      <span class="eyebrow">New here?</span>
+      <h2 id="new-here-heading">Three things worth knowing before you come</h2>
+      <p>Walking into a new church is a big step. Here's what to expect, so nothing surprises you on the day.</p>
+    </div>
+    <div class="card-grid">
+      <article class="card" data-reveal style="--i:0">
+        <h3>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 21 V11 a8 8 0 0 1 16 0 V21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9 21 v-6 a3 3 0 0 1 6 0 v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          What to expect
+        </h3>
+        <p>A friendly welcome at the door, singing, a talk from the Bible in plain English, and prayer. Wear whatever you're comfortable in — most of us are in casual clothes.</p>
+        <p>You won't be asked to stand up, introduce yourself, or give money.</p>
+        <a class="card-link" href="#first-sunday">See how the morning runs, step by step</a>
+      </article>
+      <article class="card" data-reveal style="--i:1">
+        <h3>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="10" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 20c0-3 2.5-5 5.5-5s5.5 2 5.5 5M14.8 15.4c2.6.2 4.7 2 4.7 4.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          Kids &amp; families
+        </h3>
+        <p>Kids are genuinely welcome — wriggles, noise and all. GraceKids runs during the talk with age-appropriate groups and a simple sign-in.</p>
+        <!-- TODO CONTENT: GraceKids details — exact age groups, check-in/out
+             process, leader screening (Working With Children Checks,
+             PCNSW Breaking the Silence accreditation — confirm current
+             status before publishing). -->
+        <ul>
+          <li>Age groups: <em>[TODO: e.g. preschool, K–2, 3–6]</em></li>
+          <li>Check-in and check-out at the door — kids only leave with you</li>
+          <li>All leaders hold Working With Children Checks <em>[TODO: confirm + accreditation]</em></li>
+        </ul>
+        <a class="card-link" href="#faq-kids">More kids questions answered below</a>
+      </article>
+      <article class="card" data-reveal style="--i:2">
+        <h3>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.5" fill="currentColor"/></svg>
+          Getting here
+        </h3>
+        <p>We meet at 38 James St, Lidcombe — about 7 minutes' walk from Lidcombe Station.</p>
+        <ul>
+          <li><strong>Train:</strong> exit the station and head along <em>[TODO: street-by-street walking directions]</em></li>
+          <li><strong>Parking:</strong> <em>[TODO: on-site / street parking details]</em></li>
+        </ul>
+        <a class="card-link" href="#sundays">Map, directions and parking notes</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     3. YOUR FIRST SUNDAY — signature section
+     Animated order-of-service timeline; one reassuring line per step.
+     ============================================================ -->
+<section class="section first-sunday" id="first-sunday" aria-labelledby="first-sunday-heading">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <svg class="arch-mark" viewBox="0 0 44 26" aria-hidden="true" focusable="false"><path d="M4 24 V16 a18 14 0 0 1 36 0 V24"/></svg>
+      <span class="eyebrow">Your first Sunday</span>
+      <h2 id="first-sunday-heading">Here's exactly how the morning runs</h2>
+      <p>No surprises, no fine print. This is the whole thing, start to finish.</p>
+    </div>
+    <ol class="timeline" data-reveal>
+      <li style="--i:0">
+        <span class="t-time">9:45</span>
+        <h3>Welcome</h3>
+        <p>Someone at the door says hello and helps you find a seat. Sit anywhere you like — the back row is a time-honoured choice.</p>
+      </li>
+      <li style="--i:1">
+        <span class="t-time">9:50</span>
+        <h3>Singing</h3>
+        <p>We sing a few songs together, words on the screen. Join in or just listen — both are completely fine.</p>
+      </li>
+      <li style="--i:2">
+        <span class="t-time">10:10</span>
+        <h3>Bible talk</h3>
+        <p>About 25 minutes, in plain English, working through a part of the Bible. Kids head out to GraceKids just before it starts.</p>
+      </li>
+      <li style="--i:3">
+        <span class="t-time">10:45</span>
+        <h3>Prayer</h3>
+        <p>We pray for our community and the world. You're never asked to pray out loud or do anything publicly.</p>
+      </li>
+      <li style="--i:4">
+        <span class="t-time">11:00</span>
+        <h3>Morning tea</h3>
+        <p>Tea, coffee and something to eat. Stay for five minutes or fifty — and if you'd rather slip out quietly, that's fine too.</p>
+      </li>
+    </ol>
+    <p class="reassure" data-reveal>“No one will ask you to stand up, introduce yourself, or give money. Come and see — that's all.”</p>
+  </div>
+</section>
+
+<!-- ============================================================
+     4. TIMES & LOCATION
+     ============================================================ -->
+<section class="section" id="sundays" aria-labelledby="sundays-heading">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <svg class="arch-mark" viewBox="0 0 44 26" aria-hidden="true" focusable="false"><path d="M4 24 V16 a18 14 0 0 1 36 0 V24"/></svg>
+      <span class="eyebrow">Sundays</span>
+      <h2 id="sundays-heading">Times &amp; location</h2>
+    </div>
+    <div class="location-grid">
+      <div class="location-facts">
+        <div data-reveal style="--i:0">
+          <h3>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            When
+          </h3>
+          <p>Every Sunday, 9:45 AM. The service runs about 75 minutes, with morning tea from 11:00.</p>
+        </div>
+        <div data-reveal style="--i:1">
+          <h3>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.5" fill="currentColor"/></svg>
+            Where
+          </h3>
+          <p>38 James St, Lidcombe NSW 2141<br>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=38+James+St+Lidcombe+NSW+2141">Get directions on Google Maps</a></p>
+        </div>
+        <div data-reveal style="--i:2">
+          <h3>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="4" width="14" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 12h14M8 20l1.5-3M16 20l-1.5-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            By train
+          </h3>
+          <p>About 7 minutes' walk from Lidcombe Station. <em>[TODO CONTENT: street-by-street walking route from the station — visitors rehearse this walk mentally.]</em></p>
+        </div>
+        <div data-reveal style="--i:3">
+          <h3>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="10" width="18" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 10l1.6-4h8.8L18 10M7 17v2M17 17v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            By car
+          </h3>
+          <p><em>[TODO CONTENT: parking details — on-site spaces, nearest street parking, accessible parking bays.]</em></p>
+        </div>
+      </div>
+      <div class="arch-frame" data-reveal style="--i:1">
+        <!-- TODO CONTENT: replace with a Google Maps embed <iframe>
+             (title="Map showing GracePoint Presbyterian Church, 38 James St Lidcombe")
+             plus, ideally, a photo of the building exterior WITH signage and
+             the street approach from Lidcombe Station. -->
+        <div class="photo-slot map-slot" role="img" aria-label="Map placeholder: interactive map showing 38 James St Lidcombe, plus a photo of the building exterior with signage">
+          MAP EMBED SLOT + PHOTO TO SHOOT: building exterior with signage, and the street approach from Lidcombe Station
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     5. FAQ — questions people actually ask
+     Native details/summary: keyboard-friendly, JS-free.
+     ============================================================ -->
+<section class="section section-alt" aria-labelledby="faq-heading">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <svg class="arch-mark" viewBox="0 0 44 26" aria-hidden="true" focusable="false"><path d="M4 24 V16 a18 14 0 0 1 36 0 V24"/></svg>
+      <span class="eyebrow">Honest answers</span>
+      <h2 id="faq-heading">Questions people actually ask</h2>
+    </div>
+    <div class="faq-list" data-reveal>
+      <details>
+        <summary>What should I wear?</summary>
+        <div><p>Whatever you're comfortable in. On any Sunday you'll see everything from jeans and sneakers to someone dressed up for a family lunch afterwards. There's no dress code, spoken or unspoken.</p></div>
+      </details>
+      <details>
+        <summary>Will I be asked for money?</summary>
+        <div><p>No. Giving is something our members do; guests aren't expected to give, and no plate will be put in front of you. You can be part of GracePoint life for as long as you like without anyone raising it.</p></div>
+      </details>
+      <details>
+        <summary>I'm not sure what I believe. Is that okay?</summary>
+        <div><p>Completely. Plenty of people come along while they're still figuring things out — some for months. You're welcome to listen, ask hard questions, or just observe. Nobody will put you on the spot.</p></div>
+      </details>
+      <details>
+        <summary>How long does it go for?</summary>
+        <div><p>About 75 minutes — we start at 9:45 AM and finish around 11:00, followed by morning tea. Morning tea is optional; leaving straight away is absolutely fine.</p></div>
+      </details>
+      <details id="faq-kids">
+        <summary>Is it safe and fun for my kids?</summary>
+        <div>
+          <p>Yes. GraceKids runs during the talk with age-based groups, a check-in/check-out system, and screened leaders. Kids are also welcome to stay with you in the service — a bit of noise doesn't bother us.</p>
+          <!-- TODO CONTENT: confirm and state — exact age groups, check-in
+               process, Working With Children Checks, PCNSW Breaking the
+               Silence accreditation status. -->
+          <p><em>[TODO CONTENT: GraceKids age groups and safety accreditation details.]</em></p>
+        </div>
+      </details>
+      <details>
+        <summary>Is the building accessible?</summary>
+        <div>
+          <!-- TODO CONTENT: confirm wheelchair access, accessible toilet,
+               hearing loop status. State plainly, whatever the answer. -->
+          <p><em>[TODO CONTENT: wheelchair access, accessible parking and toilets, hearing loop — state exactly what's available.]</em> If you have a specific access need, <a href="#connect">send us a note</a> and we'll make it work.</p>
+        </div>
+      </details>
+      <details>
+        <summary>What if English isn't my first language?</summary>
+        <div>
+          <p>You'll be in good company — GracePoint is a genuinely multicultural church, and Sunday mornings sound like Lidcombe does. The talk is in clear, plain English with words on screen.</p>
+          <!-- TODO CONTENT: state explicitly which languages/translation help
+               is available — worth being specific in Lidcombe. -->
+          <p><em>[TODO CONTENT: languages spoken in the congregation, any translation available.]</em></p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     6. LATEST TALKS
+     ============================================================ -->
+<section class="section" id="talks" aria-labelledby="talks-heading">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <svg class="arch-mark" viewBox="0 0 44 26" aria-hidden="true" focusable="false"><path d="M4 24 V16 a18 14 0 0 1 36 0 V24"/></svg>
+      <span class="eyebrow">Hear before you visit</span>
+      <h2 id="talks-heading">Latest talks</h2>
+      <p>Not sure what the talks are like? Listen to one first — most people do.</p>
+    </div>
+    <div class="card-grid">
+      <!-- TODO CONTENT: replace all three cards with the three most recent
+           real talks (series, title, speaker, date) and uncomment the
+           <audio> element with the real mp3 URL for inline play. -->
+      <article class="card talk-card" data-reveal style="--i:0">
+        <span class="talk-series">[TODO: Series name]</span>
+        <h3>[TODO: Talk title]</h3>
+        <p class="talk-meta">[TODO: Speaker] · [TODO: Date]</p>
+        <!-- <audio controls preload="none" src="TODO-real-mp3-url.mp3"></audio> -->
+        <a class="card-link" href="https://gracepoint.org.au/talks">Listen to this talk</a>
+      </article>
+      <article class="card talk-card" data-reveal style="--i:1">
+        <span class="talk-series">[TODO: Series name]</span>
+        <h3>[TODO: Talk title]</h3>
+        <p class="talk-meta">[TODO: Speaker] · [TODO: Date]</p>
+        <!-- <audio controls preload="none" src="TODO-real-mp3-url.mp3"></audio> -->
+        <a class="card-link" href="https://gracepoint.org.au/talks">Listen to this talk</a>
+      </article>
+      <article class="card talk-card" data-reveal style="--i:2">
+        <span class="talk-series">[TODO: Series name]</span>
+        <h3>[TODO: Talk title]</h3>
+        <p class="talk-meta">[TODO: Speaker] · [TODO: Date]</p>
+        <!-- <audio controls preload="none" src="TODO-real-mp3-url.mp3"></audio> -->
+        <a class="card-link" href="https://gracepoint.org.au/talks">Listen to this talk</a>
+      </article>
+    </div>
+    <p class="talks-more" data-reveal><a class="btn btn-secondary" href="https://gracepoint.org.au/talks">Browse all talks</a></p>
+  </div>
+</section>
+
+<!-- ============================================================
+     7. COMMUNITY — midweek groups + one member story
+     ============================================================ -->
+<section class="section section-alt" id="community" aria-labelledby="community-heading">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <svg class="arch-mark" viewBox="0 0 44 26" aria-hidden="true" focusable="false"><path d="M4 24 V16 a18 14 0 0 1 36 0 V24"/></svg>
+      <span class="eyebrow">Beyond Sunday</span>
+      <h2 id="community-heading">Life together during the week</h2>
+    </div>
+    <div class="community-grid">
+      <div data-reveal style="--i:0">
+        <p>Sunday is the front door, but friendships grow midweek. Our community groups meet in homes around Western Sydney to eat, read the Bible, and look out for each other.</p>
+        <!-- TODO CONTENT: real group list — day, suburb, format, and a named
+             contact per group. One line each. -->
+        <ul class="group-list">
+          <li>[TODO: e.g. Tuesday nights · Lidcombe · dinner + Bible study · contact: name]</li>
+          <li>[TODO: e.g. Wednesday mornings · Auburn · parents &amp; prams friendly · contact: name]</li>
+          <li>[TODO: e.g. Thursday nights · Berala · young adults · contact: name]</li>
+        </ul>
+        <a class="btn btn-primary" href="#connect">Ask about joining a group</a>
+      </div>
+      <div data-reveal style="--i:1">
+        <!-- TODO CONTENT: one real member quote (100–150 words trimmed to a
+             pull-quote) from the multicultural congregation — different ages
+             and backgrounds across the site. Photo optional but powerful. -->
+        <blockquote class="pullquote">
+          <p>“[TODO: real member quote — e.g. how they found GracePoint, what surprised them, why they stayed. First name + how long they've been coming.]”</p>
+          <footer>[TODO: First name] · part of GracePoint since [year]</footer>
+        </blockquote>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     8. GIVE — brief; guests explicitly off the hook
+     ============================================================ -->
+<section class="section" id="give" aria-labelledby="give-heading">
+  <div class="wrap give-inner">
+    <div data-reveal>
+      <svg class="arch-mark" viewBox="0 0 44 26" aria-hidden="true" focusable="false"><path d="M4 24 V16 a18 14 0 0 1 36 0 V24"/></svg>
+      <span class="eyebrow">For members</span>
+      <h2 id="give-heading">Giving</h2>
+      <p>Giving is how GracePoint members support the church's work — it's voluntary, private, and never expected of guests.</p>
+      <!-- TODO CONTENT: link the button to the real on-domain giving page
+           (Give Online first, bank details in a copy-to-clipboard block
+           second, theology of giving third). -->
+      <a class="btn btn-primary" href="https://gracepoint.org.au/give">Give online</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     9. CONNECT — short form + low-tech phone alternative
+     ============================================================ -->
+<section class="section connect" id="connect" aria-labelledby="connect-heading">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <svg class="arch-mark" viewBox="0 0 44 26" aria-hidden="true" focusable="false"><path d="M4 24 V16 a18 14 0 0 1 36 0 V24"/></svg>
+      <span class="eyebrow">Plan your visit</span>
+      <h2 id="connect-heading">We'd love to know you're coming</h2>
+      <p>Totally optional — you can just show up. But if you tell us you're coming, someone friendly will look out for you at the door.</p>
+    </div>
+    <div class="connect-grid">
+      <!-- TODO CONTENT: wire this form to the existing Fluro form endpoint —
+           replace the action URL below and keep the form hosted on-domain,
+           branded like this page. Field names may need to match Fluro's. -->
+      <form class="connect-form" method="post" action="/connect" data-reveal style="--i:0">
+        <label for="cf-name">Your name
+          <input id="cf-name" name="name" type="text" autocomplete="name" required>
+        </label>
+        <label for="cf-email">Email
+          <input id="cf-email" name="email" type="email" autocomplete="email" required>
+        </label>
+        <label for="cf-message">Anything you'd like to ask? <span aria-hidden="true">(optional)</span>
+          <textarea id="cf-message" name="message" placeholder="Kids' ages, access needs, questions — anything at all"></textarea>
+        </label>
+        <button class="btn btn-primary" type="submit">Send — we'll reply within a couple of days</button>
+        <p class="form-note">We'll only use this to reply to you. No mailing lists, no follow-up pressure.</p>
+      </form>
+      <div class="connect-alt" data-reveal style="--i:1">
+        <h3>Prefer to talk to a person?</h3>
+        <!-- TODO CONTENT: real phone number — use ONE format everywhere on
+             the site: (02) XXXX XXXX. Update the tel: link to match. -->
+        <p>Call us on <a href="tel:+61200000000">(02) 0000 0000</a> <em>[TODO: real number]</em> or email <a href="mailto:hello@gracepoint.org.au">hello@gracepoint.org.au</a> <em>[TODO: confirm address]</em>.</p>
+        <p>Or skip all of this and just come along on Sunday — 9:45 AM, 38 James St, Lidcombe. That's honestly the best way to see what we're like.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============================================================
+     FOOTER — one org name, one phone format, plain-text email,
+     service time repeated, active socials only.
+     ============================================================ -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <p class="brand-foot">
+          <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M6 28 V16 a10 10 0 0 1 20 0 V28" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M12 28 V18 a4 4 0 0 1 8 0 V28" fill="none" stroke="#F7EFE2" stroke-width="3" stroke-linecap="round"/></svg>
+          GracePoint Presbyterian Church
+        </p>
+        <p>We believe the good news about Jesus is worth hearing, questioning, and building a life on. <a href="https://gracepoint.org.au/about">Read what we believe in plain English</a>.</p>
+        <!-- TODO CONTENT: ~150 plain-English words of beliefs on the About
+             page, linking to the full doctrinal basis. -->
+      </div>
+      <div>
+        <h2>Sundays</h2>
+        <ul>
+          <li>9:45 AM every Sunday</li>
+          <li>38 James St, Lidcombe NSW 2141</li>
+          <li>About 75 minutes + morning tea</li>
+          <li><a href="https://www.google.com/maps/dir/?api=1&amp;destination=38+James+St+Lidcombe+NSW+2141">Get directions</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="tel:+61200000000">(02) 0000 0000</a> <em>[TODO: real number]</em></li>
+          <li><a href="mailto:hello@gracepoint.org.au">hello@gracepoint.org.au</a></li>
+          <li><a href="#connect">Send us a message</a></li>
+          <!-- TODO CONTENT: list ACTIVE social accounts only — delete any
+               that aren't regularly updated. e.g.
+          <li><a href="https://www.facebook.com/TODO">Facebook</a></li> -->
+        </ul>
+      </div>
+      <div>
+        <h2>More</h2>
+        <ul>
+          <!-- Deeper content lives one click away, off the homepage. -->
+          <li><a href="https://gracepoint.org.au/talks">All talks</a></li>
+          <li><a href="https://gracepoint.org.au/about">About &amp; what we believe</a></li>
+          <li><a href="https://gracepoint.org.au/give">Giving</a></li>
+          <!-- TODO CONTENT: confirm these URLs against the final site map;
+               add Team and Events pages when they exist. -->
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p>© <span id="year">2026</span> GracePoint Presbyterian Church, Lidcombe. Part of the Presbyterian Church of Australia in NSW.</p>
+      <p><a href="#top">Back to top</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   MOTION ENHANCEMENT — the page is fully usable without any of this.
+   The 'js' class opts elements into hide-until-reveal styling, so
+   no-JS visitors (and reduced-motion visitors) see everything at once.
+   ============================================================ */
+(function(){
+  "use strict";
+  var root = document.documentElement;
+  root.classList.add("js");
+
+  /* One scroll-reveal pattern: IntersectionObserver toggles .is-revealed */
+  if ("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting){
+          entry.target.classList.add("is-revealed");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: "0px 0px -8% 0px" });
+    document.querySelectorAll("[data-reveal]").forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll("[data-reveal]").forEach(function(el){
+      el.classList.add("is-revealed");
+    });
+  }
+
+  /* Mobile nav toggle (button only appears when JS is running) */
+  var toggle = document.querySelector(".nav-toggle");
+  var links = document.getElementById("site-nav-list");
+  if (toggle && links){
+    toggle.addEventListener("click", function(){
+      var open = links.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.textContent = open ? "Close" : "Menu";
+    });
+    /* Close the menu after choosing a destination */
+    links.addEventListener("click", function(e){
+      if (e.target.closest("a") && links.classList.contains("open")){
+        links.classList.remove("open");
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.textContent = "Menu";
+      }
+    });
+  }
+
+  /* DEMO FALLBACK — delete this block once the Connect form is wired
+     to the real Fluro endpoint. While the action is still the
+     placeholder "/connect", confirm in-page instead of navigating
+     to a 404 on the demo host. */
+  var form = document.querySelector(".connect-form");
+  if (form && form.getAttribute("action") === "/connect"){
+    form.addEventListener("submit", function(e){
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      var note = document.createElement("p");
+      note.className = "form-note";
+      note.setAttribute("role", "status");
+      note.style.fontWeight = "700";
+      note.style.color = "#5C1A1A";
+      note.textContent = "Thanks, " + (form.name.value.trim() || "friend") +
+        " — message received. (This is a design preview: on the live site this will send via the church's Fluro form.)";
+      form.querySelector('[type="submit"]').replaceWith(note);
+    });
+  }
+
+  /* Keep the copyright year current */
+  var year = document.getElementById("year");
+  if (year){ year.textContent = String(new Date().getFullYear()); }
+})();
+</script>
+</body>
+</html>
